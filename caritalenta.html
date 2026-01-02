@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Talenta - VokaSkill</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="flex items-center justify-between px-6 md:px-12 py-4 bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all">
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="bg-blue-900 text-white p-2 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="text-2xl font-bold text-blue-900">Voka<span class="text-orange-500">Skill</span></div>
+        </a>
+
+        <div class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+            <a href="index.html" class="hover:text-blue-900 transition">Beranda</a>
+            <a href="caritalenta.html" class="hover:text-blue-900 transition">Cari Talenta</a>
+            <a href="untuksmk.html" class="hover:text-blue-900 transition">Untuk SMK</a>
+            <a href="mitraindustri.html" class="hover:text-blue-900 transition">Mitra Industri</a>
+        </div>
+
+        <div class="hidden md:flex items-center">
+            <a href="masuk.html" class="text-blue-900 font-semibold mr-4 hover:underline">Masuk</a>
+            <a href="daftar.html" class="bg-blue-900 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-800 transition transform hover:scale-105 shadow-lg shadow-blue-900/20">
+                Daftar Akun
+            </a>
+        </div>
+
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-slate-700 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white pt-24 px-6 md:hidden">
+        <div class="flex flex-col space-y-6 text-center text-lg font-medium text-slate-700">
+            <a href="index.html" class="hover:text-blue-900">Beranda</a>
+            <a href="caritalenta.html" class="hover:text-blue-900">Cari Talenta</a>
+            <a href="untuksmk.html" class="hover:text-blue-900">Untuk SMK</a>
+            <a href="mitra_industri.html" class="hover:text-blue-900">Mitra Industri</a>
+            <hr class="border-slate-200">
+            <a href="masuk.html" class="text-blue-900">Masuk</a>
+            <a href="daftar.html" class="bg-blue-900 text-white px-6 py-3 rounded-full shadow-lg">Daftar Akun</a>
+        </div>
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-slate-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    </script>
+
+    <header class="bg-white border-b border-slate-200 py-8">
+        <div class="container mx-auto px-6 md:px-12">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6">Temukan Talenta Vokasi Siap Kerja</h1>
+            
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4">
+                <div class="flex-1 relative">
+                    <span class="absolute left-3 top-3.5 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    </span>
+                    <input type="text" placeholder="Cari skill (misal: Las, Otomotif, Java)..." class="w-full pl-10 pr-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                </div>
+                
+                <div class="w-full md:w-1/4">
+                    <select class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 bg-white cursor-pointer">
+                        <option value="">Semua Jurusan</option>
+                        <option value="tkj">Teknik Komputer & Jaringan</option>
+                        <option value="oto">Teknik Kendaraan Ringan</option>
+                        <option value="boga">Tata Boga</option>
+                        <option value="busana">Tata Busana</option>
+                    </select>
+                </div>
+
+                <div class="w-full md:w-1/4">
+                    <select class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 bg-white cursor-pointer">
+                        <option value="">Seluruh Indonesia</option>
+                        <option value="jkt">DKI Jakarta</option>
+                        <option value="bdg">Bandung</option>
+                        <option value="sby">Surabaya</option>
+                    </select>
+                </div>
+
+                <button class="bg-blue-900 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+                    Cari
+                </button>
+            </div>
+            
+            <div class="mt-4 flex flex-wrap gap-2 text-sm text-slate-600">
+                <span>Populer:</span>
+                <a href="#" class="bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition">#TeknisiMesin</a>
+                <a href="#" class="bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition">#DesainGrafis</a>
+                <a href="#" class="bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition">#Barista</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 container mx-auto px-6 md:px-12">
+        
+        <div class="flex justify-between items-center mb-8">
+            <p class="text-slate-500">Menampilkan <span class="font-bold text-slate-900">12,405</span> talenta terverifikasi.</p>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-slate-500">Urutkan:</span>
+                <select class="text-sm border-none bg-transparent font-semibold text-slate-700 focus:ring-0 cursor-pointer">
+                    <option>Paling Relevan</option>
+                    <option>Terbaru</option>
+                    <option>Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Thumbnail" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                        <div class="bg-white/90 p-3 rounded-full shadow-lg transform group-hover:scale-110 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-900" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">01:45</span>
+                </div>
+                
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Ahmad Fauzi</h3>
+                            <p class="text-sm text-slate-500">Teknik Kendaraan Ringan</p>
+                        </div>
+                        <div class="text-green-500" title="Terverifikasi Sekolah">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <p class="text-xs text-slate-400 mb-4 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                        SMK Negeri 1 Jakarta
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-medium">Overhaul Mesin</span>
+                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-medium">Kelistrikan</span>
+                    </div>
+
+                    <button class="w-full border border-blue-900 text-blue-900 font-semibold py-2 rounded-lg hover:bg-blue-900 hover:text-white transition">Lihat Profil</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://i.pinimg.com/736x/f3/80/ce/f380ce84bab60653bba44fc2d44cf53f.jpg" alt="Thumbnail" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                        <div class="bg-white/90 p-3 rounded-full shadow-lg transform group-hover:scale-110 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-900" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                    <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">03:20</span>
+                </div>
+                
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Siti Aminah</h3>
+                            <p class="text-sm text-slate-500">Tata Boga</p>
+                        </div>
+                        <div class="text-green-500" title="Terverifikasi Sekolah">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-4 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                        SMK Pariwisata Bandung
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded font-medium">Pastry</span>
+                        <span class="bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded font-medium">Garnish</span>
+                    </div>
+                    <button class="w-full border border-blue-900 text-blue-900 font-semibold py-2 rounded-lg hover:bg-blue-900 hover:text-white transition">Lihat Profil</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Thumbnail" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                        <div class="bg-white/90 p-3 rounded-full shadow-lg transform group-hover:scale-110 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-900" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                    <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">05:10</span>
+                </div>
+                
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Budi Santoso</h3>
+                            <p class="text-sm text-slate-500">Teknik Komputer</p>
+                        </div>
+                        <div class="text-green-500" title="Terverifikasi Sekolah">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-4 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                        SMK Telkom Surabaya
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-medium">Cisco Packet</span>
+                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-medium">Mikrotik</span>
+                    </div>
+                    <button class="w-full border border-blue-900 text-blue-900 font-semibold py-2 rounded-lg hover:bg-blue-900 hover:text-white transition">Lihat Profil</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://i.pinimg.com/1200x/e3/f3/9b/e3f39b11479f72414cac61e7e495161b.jpg" alt="Thumbnail" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                        <div class="bg-white/90 p-3 rounded-full shadow-lg transform group-hover:scale-110 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-900" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                    <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">02:15</span>
+                </div>
+                
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Rina Maheswari</h3>
+                            <p class="text-sm text-slate-500">Desain Komunikasi Visual</p>
+                        </div>
+                        </div>
+                    <p class="text-xs text-slate-400 mb-4 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2-2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                        SMK 2 Yogyakarta
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-purple-50 text-purple-700 text-xs px-2 py-1 rounded font-medium">Adobe Illustrator</span>
+                        <span class="bg-purple-50 text-purple-700 text-xs px-2 py-1 rounded font-medium">UI Design</span>
+                    </div>
+                    <button class="w-full border border-blue-900 text-blue-900 font-semibold py-2 rounded-lg hover:bg-blue-900 hover:text-white transition">Lihat Profil</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 flex justify-center">
+            <nav class="flex items-center gap-2">
+                <button class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 text-slate-600 disabled:opacity-50">Sebelumnya</button>
+                <button class="px-4 py-2 bg-blue-900 text-white rounded-lg font-semibold">1</button>
+                <button class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 text-slate-600">2</button>
+                <button class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 text-slate-600">3</button>
+                <span class="px-2 text-slate-400">...</span>
+                <button class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 text-slate-600">Selanjutnya</button>
+            </nav>
+        </div>
+
+    </section>
+
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <div class="text-2xl font-bold mb-2">Voka<span class="text-orange-500">Skill</span></div>
+                <p class="text-slate-400 text-sm">Platform Portofolio Digital #1 untuk SMK Indonesia.</p>
+            </div>
+            <div class="flex space-x-6 text-sm text-slate-400">
+                <a href="#" class="hover:text-white">Tentang Kami</a>
+                <a href="#" class="hover:text-white">Syarat & Ketentuan</a>
+                <a href="#" class="hover:text-white">Hubungi Kami</a>
+            </div>
+        </div>
+        <div class="text-center text-slate-600 text-xs mt-10 border-t border-slate-800 pt-6">
+            &copy; 2025 VokaSkill Indonesia. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
